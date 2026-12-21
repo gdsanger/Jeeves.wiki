@@ -14,6 +14,12 @@ Die drei Werte gehören jeweils in das angegebene Geheimnisfeld. Im Wiki, in Iss
 2. Der Workflow **Jeeves development agent** muss unter **Actions** im Ziel-Repository sichtbar sein. Seine Datei `.github/workflows/jeeves-agent.yml` muss auf dem Default-Branch und auf `main` liegen. [Workflow auf main](https://github.com/gdsanger/Jeeves/blob/main/.github/workflows/jeeves-agent.yml)
 3. Für den Test aus Jeeves brauchst du einen freigegebenen Verbesserungsvorschlag mit einem über Jeeves erstellten GitHub-Issue im Ziel-Repository. Ist das Issue noch nicht angelegt, nutze am freigegebenen Vorschlag **GitHub-Issue zur Freigabe vorbereiten** und bestätige anschließend die Freigabe. Die Issue-Verbindung ist in [ADR 0133](https://github.com/gdsanger/Jeeves/blob/main/docs/adr/0133-publish-approved-improvements-as-github-issues.md) beschrieben.
 
+### Wenn die Liste der Verbesserungsvorschläge leer ist
+
+1. Öffne unter **Weiterentwicklung → Gesammelte Funktionslücken** einen bestätigten Befund. Falls es dort noch keinen passenden Eintrag gibt, öffne einen Fall, Supportfall oder Vorgang mit einem konkreten Problem. Wähle **Fähigkeit prüfen** und beschreibe kurz, wo du nicht weitergekommen bist.
+2. Wenn Jeeves eine **Mögliche Funktionslücke** findet und der Befund zum Fall passt, gib dem Eintrag einen Titel und klicke **Befund bestätigen und sammeln**. Öffne anschließend den gesammelten Befund.
+3. Klicke **Verbesserungsvorschlag vorbereiten**. Damit erscheint der Entwurf in der Liste. Beschreibe das gewünschte Ergebnis, klicke **Für die Planung freigeben** und lege danach das GitHub-Issue wie oben beschrieben an. Eine separate Bewertung von Häufigkeit, Nutzen und Aufwand ist für diesen Ablauf optional.
+
 ## 2. OpenAI und Anthropic in GitHub Actions hinterlegen
 
 1. Öffne in der OpenAI-Plattform **API keys**, wähle das gewünschte Projekt und erstelle mit **Create new secret key** einen Schlüssel. Das API-Projekt braucht Abrechnung oder Guthaben und Zugriff auf `gpt-6.2-sol`. [OpenAI-API-Schlüssel](https://platform.openai.com/api-keys) · [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)
@@ -59,6 +65,8 @@ Die drei Werte gehören jeweils in das angegebene Geheimnisfeld. Im Wiki, in Iss
 2. Gehe zu **GitHub-Issue → Agenten in GitHub Actions**. Klicke bei **Plan erstellen** auf **Zur Freigabe vorbereiten**.
 3. Prüfe in der Freigabe Repository, Rolle `plan` und Issue-Nummer. Klicke **Freigeben**.
 4. Öffne anschließend den **Workflow-Lauf** am Verbesserungsvorschlag. Warte auf den Status **Success**. Lade unten auf der Laufseite unter **Artifacts** das Paket `jeeves-plan` herunter und öffne `codex.md`. Ein vorhandener Lauf-Link bestätigt den Start. Der GitHub-Status und das Artefakt bestätigen das Ergebnis.
+
+Falls du gerade keinen passenden Fall hast, kannst du den Workflow und den OpenAI-Zugang separat testen. Öffne in GitHub **Actions → Jeeves development agent → Run workflow**, wähle `main`, setze `role` auf `plan`, trage unter `issue` die Nummer eines vorhandenen, für den Test geeigneten Issues im selben Repository ein und setze `pull` auf `0`. Bei diesem manuellen Test bleibt die Übergabe aus Jeeves noch zu prüfen. [Jeeves development agent](https://github.com/gdsanger/Jeeves/actions/workflows/jeeves-agent.yml)
 
 ## Umsetzung und Review
 
